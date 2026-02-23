@@ -16,6 +16,9 @@ export default function Navbar() {
           </span>
         </Link>
         <nav className="hidden items-center gap-6 text-sm font-medium text-zinc-600 dark:text-zinc-300 md:flex">
+          <Link href="/quiz" className="transition-colors hover:text-zinc-900 dark:hover:text-white">
+            Quiz
+          </Link>
           <Link href="/problems" className="transition-colors hover:text-zinc-900 dark:hover:text-white">
             Problems
           </Link>

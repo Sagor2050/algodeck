@@ -1,0 +1,112 @@
+[
+  {
+    "content": "What is the worst-case time complexity of inserting an element into a Binary Search Tree (BST)?",
+    "topic": "Trees",
+    "difficulty": 2,
+    "options": [
+      { "content": "O(1)", "isCorrect": false },
+      { "content": "O(log n)", "isCorrect": false },
+      { "content": "O(n)", "isCorrect": true },
+      { "content": "O(n log n)", "isCorrect": false }
+    ]
+  },
+  {
+    "content": "Which data structure follows the Last-In-First-Out (LIFO) principle?",
+    "topic": "Stacks & Queues",
+    "difficulty": 1,
+    "options": [
+      { "content": "Queue", "isCorrect": false },
+      { "content": "Stack", "isCorrect": true },
+      { "content": "Linked List", "isCorrect": false },
+      { "content": "Array", "isCorrect": false }
+    ]
+  },
+  {
+    "content": "What is the time complexity of accessing an element by index in a dynamic array (ArrayList)?",
+    "topic": "Arrays & Lists",
+    "difficulty": 1,
+    "options": [
+      { "content": "O(1)", "isCorrect": true },
+      { "content": "O(log n)", "isCorrect": false },
+      { "content": "O(n)", "isCorrect": false },
+      { "content": "O(n log n)", "isCorrect": false }
+    ]
+  },
+  {
+    "content": "In a Hash Table, what is the average-case time complexity of insertion?",
+    "topic": "Hash Tables",
+    "difficulty": 2,
+    "options": [
+      { "content": "O(1)", "isCorrect": true },
+      { "content": "O(log n)", "isCorrect": false },
+      { "content": "O(n)", "isCorrect": false },
+      { "content": "O(n²)", "isCorrect": false }
+    ]
+  },
+  {
+    "content": "What is the minimum number of comparisons required to find the maximum and minimum elements in an array of n elements?",
+    "topic": "Searching & Sorting",
+    "difficulty": 3,
+    "options": [
+      { "content": "n - 1", "isCorrect": false },
+      { "content": "2n - 3", "isCorrect": true },
+      { "content": "n", "isCorrect": false },
+      { "content": "n log n", "isCorrect": false }
+    ]
+  },
+  {
+    "content": "Which sorting algorithm has the best worst-case time complexity?",
+    "topic": "Searching & Sorting",
+    "difficulty": 2,
+    "options": [
+      { "content": "Quick Sort", "isCorrect": false },
+      { "content": "Merge Sort", "isCorrect": true },
+      { "content": "Bubble Sort", "isCorrect": false },
+      { "content": "Insertion Sort", "isCorrect": false }
+    ]
+  },
+  {
+    "content": "What is the space complexity of a single linked list with n elements?",
+    "topic": "Linked Lists",
+    "difficulty": 1,
+    "options": [
+      { "content": "O(1)", "isCorrect": false },
+      { "content": "O(log n)", "isCorrect": false },
+      { "content": "O(n)", "isCorrect": true },
+      { "content": "O(n²)", "isCorrect": false }
+    ]
+  },
+  {
+    "content": "In a graph represented as an adjacency matrix, what is the space complexity?",
+    "topic": "Graphs",
+    "difficulty": 2,
+    "options": [
+      { "content": "O(V)", "isCorrect": false },
+      { "content": "O(E)", "isCorrect": false },
+      { "content": "O(V²)", "isCorrect": true },
+      { "content": "O(V + E)", "isCorrect": false }
+    ]
+  },
+  {
+    "content": "Which data structure is used to implement recursion?",
+    "topic": "Stacks & Queues",
+    "difficulty": 1,
+    "options": [
+      { "content": "Queue", "isCorrect": false },
+      { "content": "Stack", "isCorrect": true },
+      { "content": "Heap", "isCorrect": false },
+      { "content": "Graph", "isCorrect": false }
+    ]
+  },
+  {
+    "content": "What is the time complexity of finding the Lowest Common Ancestor (LCA) in a Binary Search Tree?",
+    "topic": "Trees",
+    "difficulty": 3,
+    "options": [
+      { "content": "O(1)", "isCorrect": false },
+      { "content": "O(log n)", "isCorrect": true },
+      { "content": "O(n)", "isCorrect": false },
+      { "content": "O(n log n)", "isCorrect": false }
+    ]
+  }
+]
