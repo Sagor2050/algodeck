@@ -23,6 +23,7 @@ model User {
   hashedPassword String?   /// Bcrypt hashed (null if OAuth only)
   accounts       Account[]
   sessions       Session[]
+  cardStates     CardState[]
   createdAt      DateTime  @default(now())
   updatedAt      DateTime  @updatedAt
 }
@@ -67,18 +68,27 @@ model VerificationToken {
 }
 
 // ============================================================================
-// QUIZ MODELS - DSA Questions and Attempts
+// QUIZ MODELS - DSA Questions, Spaced-Repetition State, and Attempt History
 // ============================================================================
+
+/// A DSA subject area (e.g., "Linked Lists", "Binary Trees") that questions belong to
+model Topic {
+  id        Int        @id @default(autoincrement())
+  name      String     @unique
+  questions Question[]
+}
 
 /// DSA quiz questions with multiple choice options
 model Question {
-  id          Int      @id @default(autoincrement())
-  content     String   /// Question text
-  topic       String   /// e.g., "Linked Lists", "Binary Trees"
-  difficulty  Int      @default(1) /// Scale 1-5
-  explanation String?  /// AI-generated explanation (cached)
+  id          Int         @id @default(autoincrement())
+  content     String      /// Question text
+  topicId     Int
+  topic       Topic       @relation(fields: [topicId], references: [id])
+  difficulty  Int         @default(1) /// Scale 1-5
+  explanation String?     /// AI-generated explanation (cached)
   options     Option[]
   attempts    Attempt[]
+  cardStates  CardState[]
 }
 
 /// Answer options for a Question (exactly one marked correct)
@@ -90,12 +100,30 @@ model Option {
   question    Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
 }
 
-/// User attempt history for quiz questions
+/// Mutable per-user, per-question SM-2 spaced-repetition scheduling state
+model CardState {
+  id             Int       @id @default(autoincrement())
+  userId         String
+  questionId     Int
+  easeFactor     Float     @default(2.5) /// SM-2 ease factor, floor 1.3
+  intervalDays   Int       @default(0)   /// Days until next review
+  repetitions    Int       @default(0)   /// Consecutive reviews with grade >= 3
+  nextReviewDate DateTime  @default(now()) /// Due immediately until first review
+  lastReviewedAt DateTime?
+  user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  question       Question  @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, questionId])
+  @@index([userId, nextReviewDate])
+}
+
+/// Immutable history log of every answer submitted, independent of scheduling state
 model Attempt {
   id          Int      @id @default(autoincrement())
   userId      String   /// NextAuth user ID
   questionId  Int
   isCorrect   Boolean
+  grade       Int      @default(0) /// Raw 0-5 SM-2 recall grade submitted
   timestamp   DateTime @default(now())
   question    Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
 }
